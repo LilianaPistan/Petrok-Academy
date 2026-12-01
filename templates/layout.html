@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}Petrok Academy{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning d-flex align-items-center" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='img/LogoAcademia.png') }}" alt="Logo Petrok Academy">
+                <span class="fs-5">Petrok Academy</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('home') }}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('cursos') }}">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('alumnos') }}">Alumnos</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('about') }}">Nosotros</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-warning btn-sm px-3" href="{{ url_for('login') }}">Ingresar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1 site-main">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="container mb-4">
+              {% for message in messages %}
+                <div class="alert alert-dark border border-warning text-light alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer-custom text-white mt-auto py-4">
+        <div class="container text-center text-md-start">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-7">
+                    <h5 class="footer-heading mb-1">Petrok Academy</h5>
+                    <p class="text-secondary small mb-0">Formación tecnológica y capacitación técnica para la industria energética.</p>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <div class="d-inline-flex gap-2" aria-label="Redes sociales">
+                        <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 my-3">
+            <p class="mb-0 text-secondary small text-center">&copy; 2026 Petrok Academy. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

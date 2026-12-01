@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+
+{% block title %}Acceso · Petrok Academy{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    <div class="text-center mb-4">
+        <span class="eyebrow-tag">Campus Virtual</span>
+        <h1 class="h2 fw-bold text-warning mb-1" id="form-title">Iniciar Sesión</h1>
+        <p class="text-secondary small mb-0">Accedé a tu cuenta con verificación en dos pasos</p>
+    </div>
+
+    <div class="auth-box">
+        {% if error %}
+            <div class="alert alert-danger py-2 small mb-3">{{ error }}</div>
+        {% endif %}
+
+        <form id="login-form" action="{{ url_for('login') }}" method="POST">
+            {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <div class="field-group">
+                <label for="login-username">Usuario</label>
+                <input id="login-username" type="text" name="username" class="field-control" placeholder="Tu usuario" required autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" type="password" name="password" class="field-control" placeholder="Tu contraseña" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary-amber w-100 mt-2">Ingresar</button>
+            <button type="button" class="btn btn-link text-warning text-decoration-none small w-100 mt-3" onclick="toggleForms(true)">
+                ¿No tenés cuenta? Registrate acá
+            </button>
+        </form>
+
+        <form id="register-form" style="display: none;" action="{{ url_for('register') }}" method="POST" onsubmit="return validateRegisterForm()">
+            {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <div class="field-group">
+                <label for="reg-username">Usuario</label>
+                <input id="reg-username" type="text" name="username" class="field-control" placeholder="Elegí un usuario" required autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label for="reg-email">Correo electrónico</label>
+                <input id="reg-email" type="email" name="email" class="field-control" placeholder="correo@ejemplo.com" required autocomplete="email">
+            </div>
+            <div class="field-group">
+                <label for="reg-password">Contraseña</label>
+                <input id="reg-password" type="password" name="password" minlength="8" class="field-control" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+            </div>
+            <div class="field-group">
+                <label for="reg-confirm">Confirmar contraseña</label>
+                <input id="reg-confirm" type="password" name="confirm_password" minlength="8" class="field-control" placeholder="Repetí tu contraseña" required autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn-primary-amber w-100 mt-2">Crear Cuenta</button>
+            <button type="button" class="btn btn-link text-warning text-decoration-none small w-100 mt-3" onclick="toggleForms(false)">
+                ¿Ya tenés cuenta? Iniciá sesión
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleForms(showRegister) {
+    const loginForm = document.getElementById('login-form');
+    const regForm = document.getElementById('register-form');
+    const title = document.getElementById('form-title');
+    if (showRegister) {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'block';
+        title.textContent = 'Registro de Alumno';
+    } else {
+        regForm.style.display = 'none';
+        loginForm.style.display = 'block';
+        title.textContent = 'Iniciar Sesión';
+    }
+}
+
+function validateRegisterForm() {
+    const p1 = document.getElementById('reg-password').value;
+    const p2 = document.getElementById('reg-confirm').value;
+    if (p1 !== p2) {
+        alert('Las contraseñas no coinciden.');
+        return false;
+    }
+    return true;
+}
+</script>
+{% endblock %}

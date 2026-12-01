@@ -1,0 +1,161 @@
+{% extends "layout.html" %}
+
+{% block title %}Inicio · Petrok Academy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero-corporate">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="eyebrow-tag">Capacitación Técnica Industrial</span>
+                <h1>Formación aplicada para <span>operación y control</span></h1>
+                <p>
+                    Programas técnicos orientados a perfilaje de pozos, instrumentación, electricidad industrial, automatización con PLCs, sistemas SCADA y seguridad en campo.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('cursos') }}" class="btn-primary-amber">Explorar Catálogo</a>
+                    <a href="{{ url_for('about') }}" class="btn-secondary-outline">Conocer la Academia</a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel-summary">
+                    <div class="text-warning fw-bold small text-uppercase mb-2">Especialidades</div>
+                    <div class="panel-summary-row">
+                        <span class="text-light">Perfilaje de Pozos</span>
+                        <span class="text-warning small fw-semibold">Operación</span>
+                    </div>
+                    <div class="panel-summary-row">
+                        <span class="text-light">Instrumentación &amp; SCADA</span>
+                        <span class="text-warning small fw-semibold">Control</span>
+                    </div>
+                    <div class="panel-summary-row">
+                        <span class="text-light">Electricidad &amp; PLCs</span>
+                        <span class="text-warning small fw-semibold">Planta</span>
+                    </div>
+                    <div class="panel-summary-row">
+                        <span class="text-light">Seguridad e Higiene</span>
+                        <span class="text-warning small fw-semibold">Normativa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-showcase">
+        <div class="catalog-head">
+            <div>
+                <div class="catalog-kicker">Programas Técnicos</div>
+                <h2 class="catalog-heading">Formación por Área Operativa</h2>
+            </div>
+            <div class="catalog-note">Selección directa para inscripción</div>
+        </div>
+
+        <div class="catalog-list-grid" role="list" aria-label="Cursos especializados">
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">01 · POZOS</span>
+                    <span class="catalog-badge">Campo</span>
+                </div>
+                <h3>Curso de Perfilaje</h3>
+                <p>Técnicas de perfilaje y evaluación de formaciones para el análisis y producción de pozos.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Perfilaje">Agregar al carrito</button>
+            </article>
+
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">02 · MEDICIÓN</span>
+                    <span class="catalog-badge">Control</span>
+                </div>
+                <h3>Instrumentación Industrial</h3>
+                <p>Calibración y operación de transmisores de presión, nivel, flujo y control de procesos.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Instrumentación Industrial">Agregar al carrito</button>
+            </article>
+
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">03 · POTENCIA</span>
+                    <span class="catalog-badge">Planta</span>
+                </div>
+                <h3>Electricidad Industrial</h3>
+                <p>Tableros eléctricos, protecciones, maniobras y mantenimiento en subestaciones.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Electricidad Industrial">Agregar al carrito</button>
+            </article>
+
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">04 · PLCs</span>
+                    <span class="catalog-badge">Automatización</span>
+                </div>
+                <h3>Automatización &amp; PLCs</h3>
+                <p>Lógica de control, programación de PLCs y automatización de secuencias industriales.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Automatización & PLCs">Agregar al carrito</button>
+            </article>
+
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">05 · TELEMETRÍA</span>
+                    <span class="catalog-badge">Supervisión</span>
+                </div>
+                <h3>Sistemas SCADA &amp; HMI</h3>
+                <p>Supervisión remota, adquisición de variables en tiempo real y diseño de interfaces HMI.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Sistemas SCADA">Agregar al carrito</button>
+            </article>
+
+            <article class="catalog-item" role="listitem">
+                <div class="catalog-item-top">
+                    <span class="catalog-code">06 · SEGURIDAD</span>
+                    <span class="catalog-badge">Normativa</span>
+                </div>
+                <h3>Seguridad e Higiene</h3>
+                <p>Gestión de riesgos operativos, permisos de trabajo seguro, EPP y normativa en campo.</p>
+                <button type="button" class="catalog-btn add-to-cart" data-course="Curso de Seguridad e Higiene">Agregar al carrito</button>
+            </article>
+        </div>
+    </section>
+</div>
+
+<div id="cart" class="floating-cart">
+    <div class="fw-bold text-warning small text-uppercase mb-2">Carrito de Compras</div>
+    <ul id="cart-items" class="list-unstyled my-2 small text-light"></ul>
+    <button type="button" id="clear-cart" class="btn btn-sm btn-outline-danger w-100 mt-2">Vaciar Carrito</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cart = [];
+    const cartContainer = document.getElementById('cart');
+    const cartItemsList = document.getElementById('cart-items');
+    const clearCartButton = document.getElementById('clear-cart');
+
+    function updateCart() {
+        if (!cartItemsList || !cartContainer) return;
+        while (cartItemsList.firstChild) cartItemsList.removeChild(cartItemsList.firstChild);
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'border-bottom border-secondary border-opacity-25 py-1';
+            li.textContent = item;
+            cartItemsList.appendChild(li);
+        });
+        cartContainer.style.display = cart.length ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const course = button.getAttribute('data-course');
+            if (course) {
+                cart.push(course);
+                updateCart();
+            }
+        });
+    });
+
+    if (clearCartButton) {
+        clearCartButton.addEventListener('click', () => {
+            cart.length = 0;
+            updateCart();
+        });
+    }
+});
+</script>
+{% endblock %}

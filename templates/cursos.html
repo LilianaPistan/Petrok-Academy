@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}Cursos · Petrok Academy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mb-4">
+        <span class="eyebrow-tag">Catálogo Técnico</span>
+        <h1 class="h2 fw-bold text-light mb-1">Cursos Especializados</h1>
+        <p class="text-secondary mb-0">Formación técnica orientada a la industria energética y de procesos.</p>
+    </div>
+
+    <div class="course-grid">
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/06.jpg') }}" alt="Automatización industrial" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Control &amp; Procesos</div>
+                <h3>Automatización Industrial &amp; PLCs</h3>
+                <p>Programación de autómatas programables (PLC), lógica de control, temporizadores y contadores aplicados a procesos industriales.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/lasheras.campo.jpeg') }}" alt="Sistemas SCADA" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Monitoreo &amp; Telemetría</div>
+                <h3>Sistemas SCADA &amp; HMI</h3>
+                <p>Diseño de interfaces hombre-máquina (HMI), adquisición de datos en tiempo real, protocolos y monitoreo remoto.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/electricidad Industrial.png') }}" alt="Seguridad e higiene" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Prevención &amp; Normativa</div>
+                <h3>Seguridad e Higiene Industrial</h3>
+                <p>Gestión de riesgos laborales, permisos de trabajo, elementos de protección personal y normativas en campo.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/petroleras.jpg') }}" alt="Perfilaje de pozos" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Petróleo &amp; Gas</div>
+                <h3>Perfilaje de Pozos Petroleros</h3>
+                <p>Interpretación de registros eléctricos, radiactivos y acústicos para la evaluación de formaciones y pozos.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/120204_P_20954-web60-1000pxjpg.jpg') }}" alt="Instrumentación industrial" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Medición &amp; Control</div>
+                <h3>Instrumentación Industrial</h3>
+                <p>Calibración, mantenimiento y configuración de transmisores de presión, flujo, nivel y temperatura en planta.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+
+        <article class="course-card">
+            <img src="{{ url_for('static', filename='img/ENDE.jpg') }}" alt="Electricidad y subestaciones" class="course-thumb">
+            <div class="course-card-body">
+                <div class="course-area-label">Energía &amp; Potencia</div>
+                <h3>Electricidad &amp; Subestaciones</h3>
+                <p>Esquemas de protección eléctrica, tableros de comando, motores trifásicos y mantenimiento de subestaciones.</p>
+                <a href="{{ url_for('home') }}" class="btn-card-action">Ver en Inicio</a>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

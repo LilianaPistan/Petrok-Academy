@@ -1,0 +1,23 @@
+﻿{% extends "layout.html" %}
+
+{% block title %}Verificación 2FA - Petrok Academy{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" id="verify-container">
+    <div class="card bg-dark text-white p-4 border-warning card-verify">
+        <h3 class="text-center text-warning mb-3">Autenticación 2FA</h3>
+        <p class="text-muted small text-center">Ingresar el código de 6 dígitos generado para esta sesión.</p>
+
+        {% if error %}
+            <div class="alert alert-danger py-2 small">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="mb-3">
+                <input type="text" name="code" class="form-control text-center fs-4" placeholder="000000" maxlength="6" required autofocus autocomplete="one-time-code">
+            </div>
+            <button type="submit" class="btn btn-warning w-100 fw-bold">Verificar e Ingresar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
